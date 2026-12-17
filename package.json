@@ -1,0 +1,32 @@
+{
+  "name": "job-referral-engine",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "npx tsx src/index.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "description": "",
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "deep-email-validator": "^0.1.27",
+    "dotenv": "^18.0.10",
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.2",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^10.6.3",
+    "pg": "^8.23.1",
+    "playwright": "^1.65.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
