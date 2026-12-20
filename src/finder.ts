@@ -197,7 +197,7 @@ export async function findRecruiters() {
       processedCompanies.add(companyKey);
 
       try {
-        const q = `site:linkedin.com/in ("Recruiter" OR "Talent Acquisition" OR "Engineering Manager" OR "Software Team Lead" OR "HR" OR "Human Resources" OR "IT Recruiter") "${job.company}"`;
+        const q = `site:linkedin.com/in ("Talent Acquisition" OR "HR" OR "Human Resources" OR "IT Recruiter") "${job.company}"`;
         await page.goto(`https://www.google.com/search?q=${encodeURIComponent(q)}`, {
           waitUntil: "domcontentloaded",
         });
