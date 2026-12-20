@@ -44,7 +44,10 @@ async function resolveCompanyDomains(companyName: string, savedDomain?: string |
   const fullSlug = companyName.toLowerCase().replace(/[^a-z0-9]/g, "");
   const shortSlug = companyName
     .toLowerCase()
-    .replace(/\b(technologies|technology|solutions|services|systems|software|pvt|ltd|limited|private|india|inc|corp|llp|group|labs|tech)\b/g, "")
+    .replace(
+      /\b(technologies|technology|solutions|services|systems|software|pvt|ltd|limited|private|india|inc|corp|llp|group|labs|tech)\b/g,
+      "",
+    )
     .replace(/[^a-z0-9]/g, "");
 
   const slugs = [...new Set([shortSlug, fullSlug].filter(Boolean))];
@@ -72,12 +75,7 @@ async function resolveCompanyDomains(companyName: string, savedDomain?: string |
 // ============================================================================
 // EMAIL PERMUTATION PREDICTOR
 // ============================================================================
-function generateEmailCandidates(
-  first: string,
-  last: string,
-  validDomains: string[],
-  companySlug: string,
-): string[] {
+function generateEmailCandidates(first: string, last: string, validDomains: string[], companySlug: string): string[] {
   const candidates: string[] = [];
   const hasDistinctLast = Boolean(last && last !== first);
 
@@ -86,6 +84,8 @@ function generateEmailCandidates(
       if (hasDistinctLast) {
         candidates.push(
           `hr@${domain}`,
+          `hiring@${domain}`,
+          `careers@${domain}`,
           `hr${first}@${domain}`,
           `hr${first}${last}@${domain}`,
           `${first}.${last}@${domain}`,
