@@ -85,7 +85,7 @@ export async function checkInboxReplies() {
   }
 }
 
-async function draftPersonalizedEmail(
+export async function draftPersonalizedEmail(
   job: JobRecord,
   maxRetries = 4,
 ): Promise<{ subject: string; body: string }> {
