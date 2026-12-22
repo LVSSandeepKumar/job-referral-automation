@@ -479,7 +479,12 @@ export async function scrapeRecentJobs() {
     // Open ATS tab BEFORE closing LinkedIn tab
     const atsPage = await context.newPage();
     await linkedinPage.close();
-    await scrapeAtsBoards(atsPage, query, location);
+
+    // Format the query and location
+    const atsQuery = query?.split("OR")[0] || "MERN Stack Developer"; 
+    const atsLocation = location?.split("OR")[0] || "Hyderabad";
+
+    await scrapeAtsBoards(atsPage,atsQuery, atsLocation);
     await atsPage.close();
   } catch (err) {
     console.error("[Scraper] Unexpected error during scrape cycle:", (err as Error).message);

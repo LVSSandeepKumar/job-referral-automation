@@ -270,17 +270,9 @@ export async function findRecruiters() {
             recruiter_name: fullName,
           });
 
-          await pool.query(insertContactQuery, [
-            job.id,
-            fullName,
-            verifiedEmail,
-            item.link,
-            draft.body,
-          ]);
+          await pool.query(insertContactQuery, [job.id, fullName, verifiedEmail, item.link, draft.body]);
 
-          console.log(
-            `[Finder] Saved contact #${i + 1}: ${fullName} (${verifiedEmail || "no email"}) -> DM drafted`,
-          );
+          console.log(`[Finder] Saved contact #${i + 1}: ${fullName} (${verifiedEmail || "no email"}) -> DM drafted`);
           await sleep(1500);
         }
 
@@ -301,4 +293,4 @@ export async function findRecruiters() {
   }
 }
 
-findRecruiters().then(() => console.log("Completed the recruit finding")).catch(err => console.error(err))
+// findRecruiters().then(() => console.log("Completed the recruit finding")).catch(err => console.error(err))
